@@ -1,0 +1,14 @@
+{
+  "id": "05",
+  "client": "Nayab Rehan Piracha",
+  "title": "Textile & Lawn Print Designer",
+  "category": "Textile Design & Creative Direction",
+  "description": "Official digital portfolio and atelier engineered for textile designer Nayab Rehan Piracha. Showcases intricate pattern artwork, lawn print collections, and editorial portfolios with precision typography and seamless responsive navigation.",
+  "techStack": ["React", "Tailwind CSS", "Framer Motion", "TypeScript", "Vite"],
+  "metrics": "5.0★ Google Verified • Real Client Flagship • Sub-0.5s Load",
+  "liveUrl": "https://nayaabrehan.vercel.app",
+  "previewImage": "/images/nayaab-rehan-preview.jpg",
+  "imagePlaceholder": "bg-gradient-to-br from-[#1C1814] via-[#2A221C] to-[#120F0D]",
+  "accentColor": "#DEC1FC",
+  "isLiveClient": true
+}

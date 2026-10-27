@@ -104,23 +104,32 @@ const ShowroomCard = React.memo(function ShowroomCard({
 
           {/* 2. Real Interactive Live Client Deployment Viewport */}
           <div className="relative w-full h-[190px] sm:h-[300px] overflow-hidden bg-black select-none pointer-events-none transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-            <iframe
-              src={project.liveUrl}
-              title={`${project.client} live preview`}
-              loading="lazy"
-              scrolling="no"
-              tabIndex={-1}
-              aria-hidden="true"
-              className="w-[1280px] h-[780px] border-0 transform origin-top-left scale-[0.24] sm:scale-[0.44] pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity duration-300"
-            />
+            {project.previewImage ? (
+              <img
+                src={project.previewImage}
+                alt={`${project.client} live preview`}
+                loading="lazy"
+                className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+              />
+            ) : (
+              <iframe
+                src={project.liveUrl}
+                title={`${project.client} live preview`}
+                loading="lazy"
+                scrolling="no"
+                tabIndex={-1}
+                aria-hidden="true"
+                className="w-[1280px] h-[780px] border-0 transform origin-top-left scale-[0.24] sm:scale-[0.44] pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+              />
+            )}
 
             {/* Translucent sheen overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none group-hover:opacity-20 transition-opacity" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none group-hover:opacity-20 transition-opacity" />
 
             {/* Floating Launch Pill Button */}
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <div className="px-5 py-2.5 rounded-full bg-white text-black font-tech text-xs uppercase tracking-widest font-bold shadow-2xl flex items-center gap-2 transform group-hover:scale-105 transition-transform">
-                <span>Launch Full Website</span>
+                <span>{project.isLiveClient ? 'Launch Live Client Site' : 'Launch Full Website'}</span>
                 <span>↗</span>
               </div>
             </div>
@@ -131,11 +140,23 @@ const ShowroomCard = React.memo(function ShowroomCard({
         {/* 3. Card Meta Information */}
         <div>
           <div className="flex items-center justify-between gap-4 mb-2">
-            <span className="font-tech text-xs tracking-[0.2em] uppercase text-[#DEC1FC] font-medium">
-              {project.category}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="font-tech text-xs tracking-[0.2em] uppercase text-[#DEC1FC] font-medium">
+                {project.category}
+              </span>
+              {project.isLiveClient ? (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00B67A]/15 border border-[#00B67A]/30 text-[9px] font-mono font-medium text-[#00B67A] uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00B67A] animate-pulse" />
+                  Live Client Site
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] font-mono font-medium text-zinc-400 uppercase tracking-wider">
+                  Interactive Demo
+                </span>
+              )}
+            </div>
             <span className="font-mono text-xs text-zinc-400">
-              0{index + 1} // 04
+              0{index + 1} // 0{PORTFOLIO_PROJECTS.length}
             </span>
           </div>
 
@@ -237,7 +258,11 @@ export default function DynamicShowroom() {
 
   const handleProjectClick = useCallback((url: string) => {
     if (!url || url === '#') return;
-    window.location.href = url;
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = url;
+    }
   }, []);
 
   const scrollByAmount = useCallback((amount: number) => {
@@ -251,6 +276,7 @@ export default function DynamicShowroom() {
     '02': 'auradentistry.com',
     '03': 'zingwrap.pk',
     '04': 'maisonstone.arch',
+    '05': 'nayaabrehan.vercel.app',
   };
 
   return (
@@ -333,6 +359,21 @@ export default function DynamicShowroom() {
         <p className="font-mono text-xs text-zinc-400 font-medium">
           Tip: Tap or click any card to launch the live client deployment
         </p>
+      </div>
+
+      {/* Transparency & Consent Disclaimer Banner */}
+      <div className="max-w-4xl mx-auto px-6 mt-10">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#0D0D12]/90 border border-white/10 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
+          <div className="w-9 h-9 rounded-xl bg-[#DEC1FC]/10 border border-[#DEC1FC]/25 flex items-center justify-center flex-shrink-0 text-[#DEC1FC]">
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div className="text-xs font-mono leading-relaxed text-zinc-300">
+            <span className="text-white font-semibold">Architectural &amp; Client Disclosure: </span>
+            Some of the showcases featured above are interactive concept demos engineered to demonstrate high-performance web systems, while others (such as Nayab Rehan Piracha) are live production client sites published with the explicit consent of the actual site owner. All UI motion, responsive frontends, and technical web architecture across these deployments were created and engineered by <span className="text-[#DEC1FC] font-semibold">Mahad</span>.
+          </div>
+        </div>
       </div>
 
     </section>

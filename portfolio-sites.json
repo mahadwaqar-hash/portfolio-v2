@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "version": "1.0.0",
+  "lastUpdated": "2026-10-27T16:38:00Z",
+  "monitoredSites": [
+    {
+      "id": "production-portfolio",
+      "name": "Mahad Waqar Portfolio Flagship",
+      "url": "https://mahad-works.vercel.app",
+      "priority": "critical",
+      "expectedLandmarks": ["#hero", "#showroom", "#services", "#reviews", "#contact"],
+      "latencyThresholdMs": 800
+    },
+    {
+      "id": "vanguard-legal",
+      "name": "Vanguard & Partners Flagship",
+      "url": "https://mahad-works.vercel.app/vanguard/index.html",
+      "priority": "high",
+      "expectedLandmarks": ["body"],
+      "latencyThresholdMs": 1000
+    },
+    {
+      "id": "maison-stone",
+      "name": "Maison & Stone Architecture",
+      "url": "https://mahad-works.vercel.app/maison-stone",
+      "priority": "high",
+      "expectedLandmarks": ["body"],
+      "latencyThresholdMs": 1000
+    },
+    {
+      "id": "nayaab-rehan",
+      "name": "Nayab Rehan Piracha Portfolio",
+      "url": "https://nayaabrehan.vercel.app",
+      "priority": "critical",
+      "expectedLandmarks": ["body"],
+      "latencyThresholdMs": 1000
+    },
+    {
+      "id": "client-flagship-template-1",
+      "name": "Client Deployment Sandbox 01",
+      "url": "https://YOUR-CLIENT-SITE-01.com",
+      "priority": "standard",
+      "expectedLandmarks": ["body"],
+      "latencyThresholdMs": 1200
+    },
+    {
+      "id": "client-flagship-template-2",
+      "name": "Client Deployment Sandbox 02",
+      "url": "https://YOUR-CLIENT-SITE-02.com",
+      "priority": "standard",
+      "expectedLandmarks": ["body"],
+      "latencyThresholdMs": 1200
+    }
+  ]
+}

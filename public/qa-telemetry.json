@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-10-27T16:56:09.343Z",
+  "systemStatus": "LATENCY_WARN",
+  "summary": {
+    "totalMonitored": 6,
+    "activeAudited": 4,
+    "passed": 4,
+    "failed": 0,
+    "averageLatencyMs": 2101
+  },
+  "sites": [
+    {
+      "id": "production-portfolio",
+      "name": "Mahad Waqar Portfolio Flagship",
+      "url": "https://mahad-works.vercel.app",
+      "status": "PASS",
+      "httpStatus": 200,
+      "latencyMs": 1626,
+      "ttfbMs": 64,
+      "landmarksVerified": [
+        {
+          "selector": "#hero",
+          "exists": true
+        },
+        {
+          "selector": "#showroom",
+          "exists": true
+        },
+        {
+          "selector": "#services",
+          "exists": true
+        },
+        {
+          "selector": "#reviews",
+          "exists": true
+        },
+        {
+          "selector": "#contact",
+          "exists": true
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "vanguard-legal",
+      "name": "Vanguard & Partners Flagship",
+      "url": "https://mahad-works.vercel.app/vanguard/index.html",
+      "status": "PASS",
+      "httpStatus": 200,
+      "latencyMs": 2033,
+      "ttfbMs": 145,
+      "landmarksVerified": [
+        {
+          "selector": "body",
+          "exists": true
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "maison-stone",
+      "name": "Maison & Stone Architecture",
+      "url": "https://mahad-works.vercel.app/maison-stone",
+      "status": "PASS",
+      "httpStatus": 200,
+      "latencyMs": 2429,
+      "ttfbMs": 64,
+      "landmarksVerified": [
+        {
+          "selector": "body",
+          "exists": true
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "nayaab-rehan",
+      "name": "Nayab Rehan Piracha Portfolio",
+      "url": "https://nayaabrehan.vercel.app",
+      "status": "PASS",
+      "httpStatus": 200,
+      "latencyMs": 2315,
+      "ttfbMs": 73,
+      "landmarksVerified": [
+        {
+          "selector": "body",
+          "exists": true
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "client-flagship-template-1",
+      "name": "Client Deployment Sandbox 01",
+      "url": "https://YOUR-CLIENT-SITE-01.com",
+      "status": "SKIPPED",
+      "note": "Configured as placeholder",
+      "latencyMs": null,
+      "httpStatus": null,
+      "landmarksVerified": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "client-flagship-template-2",
+      "name": "Client Deployment Sandbox 02",
+      "url": "https://YOUR-CLIENT-SITE-02.com",
+      "status": "SKIPPED",
+      "note": "Configured as placeholder",
+      "latencyMs": null,
+      "httpStatus": null,
+      "landmarksVerified": [],
+      "consoleErrors": []
+    }
+  ]
+}

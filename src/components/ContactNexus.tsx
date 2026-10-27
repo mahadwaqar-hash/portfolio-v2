@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import TelemetryBadge from './TelemetryBadge';
 
 export default function ContactNexus() {
   const [copied, setCopied] = useState(false);
@@ -385,7 +386,8 @@ export default function ContactNexus() {
           <span>
             Serving ambitious clients in DHA, Gulberg, Model Town, Bahria Town, Cantt, Johar Town &amp; globally across UAE, UK, US.
           </span>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <TelemetryBadge />
             <span className="text-[#00B67A]/90 font-medium">
               Geo-Radius: 25km Dominance
             </span>

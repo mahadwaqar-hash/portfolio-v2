@@ -9,6 +9,8 @@ export interface PortfolioProject {
   liveUrl: string;
   imagePlaceholder: string;
   accentColor: string;
+  isLiveClient?: boolean;
+  previewImage?: string;
 }
 
 const projectModules = import.meta.glob('../content/projects/*.json', { eager: true });

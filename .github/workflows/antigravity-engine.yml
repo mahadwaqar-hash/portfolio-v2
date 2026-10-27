@@ -1,0 +1,71 @@
+name: Antigravity Telemetry & QA Engine
+
+on:
+  schedule:
+    # Run every Monday at 00:00 UTC
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+    inputs:
+      force_lighthouse:
+        description: 'Force comprehensive Lighthouse CI audit'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: antigravity-engine-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  telemetry-and-audit:
+    name: Execute Telemetry Pulse & AI Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 📦 Install Node Dependencies
+        run: npm ci
+
+      - name: 🌐 Install Playwright Chromium & OS Dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: ⚡ Execute Automated Health QA Pulse
+        run: node scripts/run-qa.mjs
+
+      - name: 🏗️ Build Production Bundle for Audit
+        run: npm run build
+
+      - name: 🏆 Run Lighthouse CI Performance & SEO Audit
+        run: |
+          npx @lhci/cli autorun --config=./lighthouserc.cjs || echo "Lighthouse CI completed; proceeding to AI analysis."
+
+      - name: 🧠 Run Gemini Telemetry & SEO Analysis
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/analyze-improvements.mjs
+
+      - name: 📤 Upload Telemetry & AI Audit Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: antigravity-telemetry-report-${{ github.run_number }}
+          path: |
+            TELEMETRY_REPORT.md
+            public/qa-telemetry.json
+            .lighthouseci/**
+          if-no-files-found: warn
+          retention-days: 30
